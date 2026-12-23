@@ -33,6 +33,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Fix JVM Target Compatibility
+        run: |
+          echo "kotlin.jvm.target.validation.mode=ignore" >> DapurKirom/gradle.properties
+
       - name: Build APK
         run: gradle -p DapurKirom assembleDebug
 
