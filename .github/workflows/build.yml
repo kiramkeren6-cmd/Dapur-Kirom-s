@@ -33,9 +33,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Fix JVM Target Compatibility
+      - name: Fix JVM Target and Opt-In
         run: |
           echo "kotlin.jvm.target.validation.mode=ignore" >> DapurKirom/gradle.properties
+          echo 'tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach { compilerOptions.freeCompilerArgs.addAll("-opt-in=androidx.compose.material3.ExperimentalMaterial3Api", "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi", "-opt-in=androidx.compose.ui.ExperimentalComposeUiApi") }' >> DapurKirom/app/build.gradle.kts
 
       - name: Build APK
         run: gradle -p DapurKirom assembleDebug
@@ -45,3 +46,4 @@ jobs:
         with:
           name: Dapur-Kirom-APK
           path: DapurKirom/app/build/outputs/apk/debug/app-debug.apk
+
